@@ -36,7 +36,7 @@ const Total = (props) =>{
     <p> Number of exercises {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises} </p>
 
   )
-  
+
 }
 
 
@@ -45,9 +45,9 @@ const Total = (props) =>{
 
 const App = () => {
 
-  const course = 'Half Stack application development'
-  
-  const parts = [
+  const course = {
+    name: 'Half Stack application development',
+    parts: [
     {
       name: 'Fundamentals of React',
       exercises: 10
@@ -61,21 +61,19 @@ const App = () => {
       exercises: 14
     }
   ]
-  
-
-
+  }
 
   return (
     <div>
       
-    <Header course={course}/>
+    <Header course={course.name}/>
       
     <Content
-    parts={parts}
+    parts={course.parts}
     />
   
     <Total  
-    parts={parts}
+    parts={course.parts}
     />
 
 
